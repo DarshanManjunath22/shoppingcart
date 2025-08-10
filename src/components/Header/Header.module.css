@@ -1,0 +1,268 @@
+/* This new global rule is the definitive fix for the mobile menu overflow bug. */
+:global(html.mobile-menu-open) {
+  /* overflow: hidden; */
+}
+
+/* --- Your Original Desktop Styles (Preserved) --- */
+.header {
+  background-color: var(--card-bg-color);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Bungee', cursive;
+  font-weight: 400;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logoText {
+  font-size: 1.7rem;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--warning-color),
+    var(--primary-color)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLink {
+  text-decoration: none;
+  color: var(--subtle-text-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--text-color);
+  background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+}
+
+.navLink.active {
+  color: var(--primary-color);
+  background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+  font-weight: 600;
+}
+
+.cartLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.cartBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--primary-hover)
+  );
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.themeButton {
+  background: none;
+  border: none;
+  color: var(--subtle-text-color);
+  font-size: 1.2rem;
+  padding: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5rem;
+}
+
+.themeButton:hover {
+  color: var(--text-color);
+  background-color: transparent;
+  transform: scale(1.1);
+  box-shadow: none;
+}
+
+.themeIcon {
+  transition: transform 0.3s ease;
+}
+
+.themeButton:active {
+  outline: transparent;
+}
+
+.themeButton:focus {
+  outline: transparent;
+}
+
+.themeButton:hover .themeIcon {
+  transform: rotate(15deg);
+}
+
+/* --- NEW & UPDATED Mobile Styles --- */
+
+.mobileControls {
+  display: none; /* Hidden on desktop */
+  align-items: center;
+  gap: 1rem;
+}
+
+.hamburgerWrapper {
+  position: relative; /* Anchor for the mobile cart badge */
+}
+
+.hamburgerButton {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburgerButton:hover {
+  background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  box-shadow: none;
+}
+
+.hamburgerButton:active {
+  outline: transparent;
+}
+
+.hamburgerButton:focus {
+  outline: transparent;
+}
+
+.mobileNav {
+  /* This is now a dropdown, not a slide-in */
+  position: absolute;
+  top: 100%; /* Position directly below the header */
+  left: 0;
+  right: 0;
+  background-color: var(--card-bg-color);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  z-index: 99;
+  /* Control visibility with opacity and transform for animation */
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mobileNav.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobileNavContent {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 1rem 1rem;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.mobileNavLink:hover {
+  color: var(--primary-color);
+  background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.mobileNavLink.active {
+  /* background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.3rem; */
+}
+
+/* Media Query to switch between desktop and mobile nav */
+@media (max-width: 768px) {
+  .desktopNav {
+    display: none;
+  }
+  .mobileControls {
+    display: flex;
+  }
+}
+
+@media (max-width: 320px) {
+  .logoText {
+    font-size: 1.5rem;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}

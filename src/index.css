@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bungee:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root.light {
+  --background-color: #faf8f4;
+  --text-color: #2d2a26;
+  --card-bg-color: #ffffff;
+  --primary-color: #ff6b35;
+  --primary-hover: #ff5722;
+  --secondary-color: #81716e;
+  --border-color: #d1c8be;
+  --subtle-text-color: #794b42;
+  --accent-color: #f5f1ec;
+  --success-color: #6b9080;
+  --warning-color: #f4a261;
+}
+
+:root.dark {
+  --background-color: #0f0f0f;
+  --text-color: #f1f5f9;
+  --card-bg-color: #1a1a1a;
+  --primary-color: #06b6d4;
+  --primary-hover: #0891b2;
+  --secondary-color: #94a3b8;
+  --border-color: #334155;
+  --subtle-text-color: #94a3b8;
+  --accent-color: #1e293b;
+  --success-color: #10b981;
+  --warning-color: #f4a261;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Custom text selection colors */
+::selection {
+  background-color: color-mix(in srgb, var(--primary-color) 25%, transparent);
+  color: var(--text-color);
+}
+
+::-moz-selection {
+  background-color: color-mix(in srgb, var(--primary-color) 25%, transparent);
+  color: var(--text-color);
+}
+
+/* More visible dot pattern for light theme */
+:root.light body {
+  background-image:
+    radial-gradient(
+      circle at 15px 15px,
+      rgba(255, 107, 53, 0.18) 1.5px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 45px 45px,
+      rgba(255, 107, 53, 0.08) 1px,
+      transparent 0
+    );
+  background-size:
+    60px 60px,
+    30px 30px;
+}
+
+/* Dot pattern for dark theme */
+:root.dark body {
+  background-image:
+    radial-gradient(
+      circle at 15px 15px,
+      rgba(6, 182, 212, 0.12) 1.5px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 45px 45px,
+      rgba(6, 182, 212, 0.06) 1px,
+      transparent 0
+    );
+  background-size:
+    60px 60px,
+    30px 30px;
+}
+
+/* Global Button Styles */
+button {
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px
+    color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+
+button:active {
+  transform: translateY(0);
+  background-color: var(--primary-hover);
+}
+
+button:focus {
+  outline: 2px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
